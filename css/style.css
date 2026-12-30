@@ -1,0 +1,83 @@
+:root{--bg:#17191e;--ink:#f1f3f6;--soft:#aeb6c2;--line:#363b45;--fuel:#eda100;--shop:#4a9bf5;--gym:#9a86fa;--nav:60px;
+--num:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;--txt:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--txt)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--shop);outline-offset:4px}
+h1,h2,p,ul{margin:0}
+h1,h2{line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:5;background:var(--bg);display:flex;align-items:center;gap:26px;padding:0 5vw;font-size:16px}
+nav strong{font-size:18px;white-space:nowrap}
+#where{margin-right:auto;color:var(--w,var(--soft));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progress{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--w,var(--ink));transform-origin:0 50%;transform:scaleX(0)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav button{font:inherit;color:var(--soft);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer}
+canvas{position:fixed;left:0;top:var(--nav);width:100vw;height:calc(100vh - var(--nav));z-index:0;pointer-events:none}
+.shot{position:fixed;margin:0;z-index:1;opacity:0;pointer-events:none;left:46vw;width:49vw;top:calc(var(--nav) + 3vh);height:calc(86vh - var(--nav));display:flex;align-items:center}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;margin:auto;border-radius:8px;border:1px solid var(--line)}
+main{padding:0 5vw;overflow-x:clip}
+.step{position:relative;z-index:2;min-height:125vh;width:36vw;max-width:520px;display:flex;flex-direction:column;justify-content:center}
+.step.short{min-height:85vh}
+.step h2{font-size:clamp(32px,3.3vw,48px)}
+.step p{margin-top:18px}
+.step .note{font-size:16px;color:var(--soft)}
+#top{min-height:100vh;width:auto;max-width:none;justify-content:flex-start;padding-top:calc(var(--nav) + 7vh)}
+#contact{min-height:100vh}
+h1{font-size:clamp(38px,6.6vw,96px);max-width:15ch;font-weight:680}
+.lead{font-size:20px;color:var(--soft);max-width:48ch}
+.index{margin-top:28px;border-top:1px solid var(--line)}
+.index a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.index a:hover span{text-decoration:underline}
+.index b{font:600 38px/1 var(--num);color:var(--c)}
+ul{padding:0;list-style:none;margin-top:18px}
+li{padding:12px 0;border-top:1px solid var(--line)}
+li b{display:block}
+li span{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:26px;align-items:center}
+.btn{background:var(--c,var(--ink));color:#14161a;text-decoration:none;padding:11px 20px;border-radius:6px;font-weight:650}
+.btn:hover{filter:brightness(1.12)}
+.step.panel{z-index:4;width:auto;max-width:none;min-height:100vh;margin:0 -5vw;padding:calc(var(--nav) + 24px) 5vw 32px;background:var(--c);color:#14161a}
+.panel .kicker{margin:0;font-size:20px;font-weight:650}
+.panel h2{margin-top:10px;font-size:clamp(44px,min(7.4vw,12.5vh),108px);max-width:14ch;font-weight:680}
+#experience h2{font-size:clamp(40px,min(5.4vw,9.5vh),84px);max-width:20ch}#experience .ask{max-width:60ch}
+.panel .ask{font-size:clamp(20px,2vw,28px);line-height:1.4;max-width:44ch}
+.panel dl{margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1100px;border-top:2px solid #14161a;padding-top:18px}
+.panel dt{font-weight:700}.panel dd{margin:2px 0 0;line-height:1.45}
+.js .panel>*{opacity:1!important;transform:none!important}
+.step .role{margin-top:8px;color:var(--soft)}
+.facts{margin:24px 0 0}
+.facts div{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.facts dt{font:600 30px/1 var(--num);color:var(--c,var(--ink))}
+.facts dd{margin:0;font-size:16px;line-height:1.4;color:var(--soft)}
+#job1{--c:var(--gym)}#job3{--c:var(--fuel)}#job4{--c:#f47230}
+.years{font:600 24px/1.2 var(--num);color:var(--soft);margin-bottom:8px}
+.js .step>*{opacity:.12;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .step.on>*{opacity:1;transform:none}
+.js .step.on>:nth-child(2){transition-delay:.08s}.js .step.on>:nth-child(n+3){transition-delay:.16s}
+@media(max-width:800px){
+ nav{padding:0 20px;gap:16px}nav a.opt{display:none}
+ canvas{height:38vh;background:var(--bg);z-index:3;border-bottom:1px solid var(--line)}
+ .shot{left:20px;right:20px;width:auto;top:calc(var(--nav) + 6px);height:calc(38vh - 28px);z-index:3}
+ .step.panel{margin:0 -20px;padding:calc(var(--nav) + 20px) 20px 24px;min-height:100vh}
+ .step.panel+.step{min-height:138vh}
+ .panel h2,#experience h2{font-size:42px}.panel dl{grid-template-columns:1fr;gap:12px;margin-top:28px;font-size:16px}
+ nav.inside a{display:none}
+ main{padding:0 20px}
+ .step,.step.short{width:auto;max-width:none;min-height:95vh}
+ #top{padding-top:calc(38vh + var(--nav) + 28px)}
+ .step:not(.panel) h2{font-size:28px}
+ .step li{padding:8px 0}.step li,.step:not(.panel):not(#top)>p{font-size:16px;line-height:1.45}
+ .step p,.step ul{margin-top:14px}
+ .facts{margin-top:14px}.facts div{grid-template-columns:104px 1fr;gap:12px;padding:8px 0}.facts dt{font-size:25px}
+ .step.short p,#skills{font-size:16px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.js .step>*{transition:none;transform:none;opacity:1}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Without JavaScript the page is plain text with the dashboard images. */
+html:not(.js) :is(canvas,.shot,#pause){display:none}
+html:not(.js) .step:not(.panel){width:auto;max-width:760px;min-height:0;padding-top:56px;padding-bottom:56px}
+html:not(.js) .panel{min-height:0;padding-top:64px;padding-bottom:64px}
+html:not(.js) :is(#top,#contact){min-height:0}
+html:not(.js) #top{padding-top:calc(var(--nav) + 56px)}
+noscript img{display:block;width:100%;height:auto;margin-top:28px;border-radius:8px}

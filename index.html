@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rui Caleiras, data analyst</title>
+<meta name="description" content="Data analyst in Portugal. I take messy numbers and turn them into decisions for small and medium businesses. Three projects, from raw data to a decision.">
+<meta name="theme-color" content="#17191e">
+<link rel="canonical" href="https://rcaleiras.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rcaleiras.github.io/">
+<meta property="og:title" content="Rui Caleiras, data analyst">
+<meta property="og:description" content="Data analyst in Portugal. I take messy numbers and turn them into decisions for small and medium businesses. Three projects, from raw data to a decision.">
+<meta property="og:image" content="https://rcaleiras.github.io/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Your data has an answer in it. Rui Caleiras, data analyst">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/core.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/fuel-data.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/charts.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<nav><strong>Rui Caleiras</strong><span id="where"></span><a href="#questions">Projects</a><a href="#experience">Experience</a><a class="opt" href="#services">Services</a><a class="opt" href="#contact">Contact</a><button id="pause" aria-pressed="false">Pause</button><i id="progress"></i></nav>
+<canvas id="stage" aria-hidden="true"></canvas>
+<figure class="shot" data-for="fuel-proof"><img src="images/fuel-dashboard.webp" width="1600" height="1193" decoding="async" alt="Fuel Monitor dashboard with prices per fuel and a fleet savings calculator showing 3,700 euros a year"></figure>
+<figure class="shot" data-for="shop-proof"><img src="images/shop-dashboard.webp" width="1316" height="740" decoding="async" alt="Power BI page showing visits falling from 14,576 with a cart to 3,625 that buy"></figure>
+<figure class="shot" data-for="gym-proof"><img src="images/gym-dashboard.webp" width="1199" height="899" decoding="async" alt="Tableau churn page with churn by club, reason, plan and months of membership"></figure>
+<main>
+<section class="step" id="top"><h1>Your data has an answer in it.</h1>
+  <p class="lead">I'm Rui, a data analyst in Portugal. I take messy numbers and turn them into decisions for small and medium businesses. Scroll to see how.</p>
+</section>
+<section class="step" id="questions">
+  <h2>Find the pattern. Then ask.</h2>
+  <p>Three business questions I took from raw data to a decision:</p>
+<div class="index"><a href="#p-fuel" style="--c:var(--fuel)"><span>Where should a fleet refuel?</span><b>€3,700</b></a><a href="#p-shop" style="--c:var(--shop)"><span>Where does an online shop lose sales?</span><b>61%</b></a><a href="#p-gym" style="--c:var(--gym)"><span>Why do gym members leave?</span><b>80%</b></a></div>
+</section>
+
+<section class="step panel" id="p-fuel" data-project style="--c:var(--fuel)">
+  <p class="kicker">Project 1 of 3</p>
+  <h2>Fuel Price Monitor</h2>
+  <p class="ask">Where and when should a delivery fleet refuel?</p>
+  <dl><div><dt>Data</dt><dd>Real prices, about 3,000 stations, collected daily</dd></div><div><dt>Delivered</dt><dd>A live dashboard with a savings calculator</dd></div><div><dt>Tools</dt><dd>Python, SQL, BigQuery, GitHub Actions</dd></div></dl>
+</section>
+<section class="step" id="fuel-days">
+  <h2>The price of diesel, every day</h2>
+  <p>Portugal publishes the price at every station, but only for today. So I built a collector that keeps them, day after day.</p>
+  <p class="note">Median price of plain diesel in mainland Portugal. When days are missing, the chart shows the gap.</p>
+</section>
+<section class="step" id="fuel">
+  <h2>Choose the station, not the day</h2>
+  <p>The day of the week changes a litre of diesel by 2 cents at most. The district, by 4. The right station in your own municipality, by 12.</p>
+  <p class="note">Every dot is a station. In colour, the 100 cheapest on 29 December 2026.</p>
+</section>
+<section class="step" id="fuel-build">
+  <h2>How it was built</h2>
+  <p>A pipeline that runs by itself every morning, with no server to look after.</p>
+  <ul>
+  <li><b>It checks itself</b><span>35 SQL tests run before each update. If one fails, the dashboard keeps the previous day.</span></li>
+  <li><b>It asks for help</b><span>A second job sends an alert when a day is missing.</span></li>
+  <li><b>It does not hide errors</b><span>Suspicious prices are flagged and left out, never deleted.</span></li></ul>
+  <p class="note"><a href="https://github.com/RCaleiras/fuel-price-monitor-pt">Full details on GitHub</a></p>
+</section>
+<section class="step" id="fuel-proof" style="--c:var(--fuel)">
+  <h2>The result: about €3,700 a year for 20 vans</h2>
+  <p>That is about €185 for each van, by choosing the station. Put in your own fleet and see your number.</p>
+  <p class="note">An estimate: 68 days of prices projected to a year.</p>
+  <div class="links"><a class="btn" href="https://rcaleiras.github.io/fuel-price-monitor-pt/">Open the live dashboard</a><a href="https://github.com/RCaleiras/fuel-price-monitor-pt">Code and method</a></div>
+  <noscript><img src="images/fuel-dashboard.webp" width="1600" height="1193" alt="Fuel Monitor dashboard with prices per fuel and a fleet savings calculator showing 3,700 euros a year"></noscript>
+</section>
+
+<section class="step panel" id="p-shop" data-project style="--c:var(--shop)">
+  <p class="kicker">Project 2 of 3</p>
+  <h2>Online Shop Funnel</h2>
+  <p class="ask">Where does an online shop lose sales, and what is each fix worth?</p>
+  <dl><div><dt>Data</dt><dd>Public Google Merchandise Store sample, obfuscated by Google</dd></div><div><dt>Delivered</dt><dd>A Power BI dashboard and a ranked list of fixes</dd></div><div><dt>Tools</dt><dd>SQL, BigQuery, dbt, Power BI</dd></div></dl>
+</section>
+<section class="step" id="shop">
+  <h2>Of 100 visits with a cart, 61 drop out here</h2>
+  <p>They fill the cart and never reach the checkout. Only 8% of them order in the next 14 days.</p>
+  <p class="note">Each dot is one visit in a hundred.</p>
+</section>
+<section class="step" id="shop-build">
+  <h2>How it was built</h2>
+  <p>The data was checked before any conclusion was drawn from it.</p>
+  <ul>
+  <li><b>First, the quality</b><span>21 checking queries found 15 problems. Each one has a written decision.</span></li>
+  <li><b>Then, the value</b><span>Every fix was priced with low, central and high costs, to see if the answer changes.</span></li>
+  <li><b>Last, the test</b><span>An A/B test plan for the cart: about seven weeks.</span></li></ul>
+  <p class="note"><a href="https://github.com/RCaleiras/ecommerce-funnel">Full details on GitHub</a></p>
+</section>
+<section class="step" id="shop-proof" style="--c:var(--shop)">
+  <h2>The result: fix the cart first</h2>
+  <p>It is the first fix to test under every cost assumption. First visits have a second problem, at the checkout: 48% stop there, against 18% of returning visits.</p>
+  <div class="links"><a class="btn" href="https://github.com/RCaleiras/ecommerce-funnel">See the dashboard and code</a></div>
+  <noscript><img src="images/shop-dashboard.webp" width="1316" height="740" alt="Power BI page showing visits falling from 14,576 with a cart to 3,625 that buy"></noscript>
+</section>
+
+<section class="step panel" id="p-gym" data-project style="--c:var(--gym)">
+  <p class="kicker">Project 3 of 3</p>
+  <h2>FitFlow Gym Chain</h2>
+  <p class="ask">Why do gym members leave, and what should the chain do first?</p>
+  <dl><div><dt>Data</dt><dd>Synthetic: four fictional clubs, 3.4 million visits</dd></div><div><dt>Delivered</dt><dd>A five-page Tableau dashboard and a two-page report</dd></div><div><dt>Tools</dt><dd>Python, SQL, BigQuery, dbt, Tableau</dd></div></dl>
+</section>
+<section class="step" id="gym">
+  <h2>Of 100 members who left, 80 chose to</h2>
+  <p>Only 20 left because a payment failed. So the first job is keeping members, and the second is chasing payments.</p>
+  <p class="note">A fictional chain of four gyms. All data is synthetic, and the main effects were built into it.</p>
+</section>
+<section class="step" id="gym-build">
+  <h2>How it was built</h2>
+  <p>A full company data set, from raw records to a report a director can read.</p>
+  <ul>
+  <li><b>Realistic data</b><span>A generator creates members, visits, invoices and payments. The same seed gives the same files.</span></li>
+  <li><b>One definition for each number</b><span>Churn, retention and revenue were defined in writing before any chart.</span></li>
+  <li><b>Tested</b><span>39 dbt models and 554 tests.</span></li></ul>
+  <p class="note"><a href="https://github.com/RCaleiras/p3-fitflow">Full details on GitHub</a></p>
+</section>
+<section class="step" id="gym-proof" style="--c:var(--gym)">
+  <h2>The result: four decisions</h2>
+  <p>Monthly plans lose about four times as many members as the annual plan, and requests to cancel peak in the first two months.</p>
+  <div class="links"><a class="btn" href="https://public.tableau.com/app/profile/rui.caleiras/viz/FitFlow/Summary">Open the dashboard</a><a href="https://github.com/RCaleiras/p3-fitflow/blob/main/docs/report/executive_report.pdf">Two-page report</a><a href="https://github.com/RCaleiras/p3-fitflow">Code</a></div>
+  <noscript><img src="images/gym-dashboard.webp" width="1199" height="899" alt="Tableau churn page with churn by club, reason, plan and months of membership"></noscript>
+</section>
+
+<section class="step panel" id="experience" data-chapter="Experience" style="--c:var(--ink)">
+  <p class="kicker">Experience</p>
+  <h2>I know the people behind the numbers</h2>
+  <p class="ask">From 2012 to 2025 I worked with data inside gyms, next to the teams who used it. Today I work in payments, between the business and the engineers.</p>
+  <dl><div><dt>Degree</dt><dd>Sports Science, University of Coimbra</dd></div><div><dt>In progress</dt><dd>Computer Engineering, Universidade Aberta</dd></div><div><dt>Languages</dt><dd>Portuguese and English</dd></div></dl>
+</section>
+<section class="step short" id="job1">
+  <div class="years">2012 to 2021</div>
+  <h2>PHIVE Health &amp; Fitness Centers</h2>
+  <p class="role">Coimbra</p>
+  <p>I ran the analytics while the company grew from one club to four: data pipelines, customer segments, and dashboards that sales, marketing and operations used on their own.</p>
+  <dl class="facts"><div><dt>+8%</dt><dd>customer lifetime value, measured by contract renewals</dd></div><div><dt>+60%</dt><dd>weekly use of the dashboards, in more than three departments</dd></div></dl>
+</section>
+<section class="step short" id="job2">
+  <div class="years">2018 to 2019</div>
+  <h2>CrossFit Arena</h2>
+  <p class="role">Coimbra</p>
+  <p>Alongside PHIVE. Cohort analysis to keep members, automatic reports for finance, sales and customer support, and operational audits.</p>
+</section>
+<section class="step short" id="job3">
+  <div class="years">2021 to 2025</div>
+  <h2>Cross Tejo</h2>
+  <p class="role">Montijo</p>
+  <p>The whole chain, from extracting the data to the recommendation. A churn model in Python used attendance and payments to flag the members at risk of leaving.</p>
+  <dl class="facts"><div><dt>10+ h</dt><dd>of manual work saved every week, in billing and month-end reports</dd></div><div><dt>100%</dt><dd>of the operational reports moved to one place</dd></div></dl>
+</section>
+<section class="step short" id="job4">
+  <div class="years">2025 to today</div>
+  <h2>Smart Consulting</h2>
+  <p class="role">Functional analyst on a payments project, Lisbon</p>
+  <p>I turn business rules into data models and specifications, move reports from Oracle to Databricks, and test what goes into production.</p>
+</section>
+<section class="step" id="skills">
+  <h2>What I work with, and where I used it</h2>
+  <p>SQL runs through everything. The rest depends on the problem.</p>
+  <p class="sr-only">Python, dbt, BigQuery, Looker, Power BI, Tableau, Databricks and data models.</p>
+  <ul>
+  <li><b>Still learning</b><span>Computer Engineering degree, in progress. In 2026: Advanced Data Management in Azure Databricks (Packt) and Building Data Lakes on AWS (Amazon Web Services).</span></li>
+  <li><b>Before that</b><span>Advanced LookML (Google, 2025) and a data science bootcamp (DataTech Florida, 2023).</span></li></ul>
+</section>
+
+<section class="step panel" id="services" data-chapter="Services" style="--c:var(--ink)">
+  <p class="kicker">Services</p>
+  <h2>What I can do for you</h2>
+  <p class="ask">Three ways to start, depending on where your data is today.</p>
+</section>
+<section class="step" id="offer">
+  <h2>Pick the one that sounds like you</h2>
+  <ul>
+  <li><b>Find where the money is lost</b><span>An analysis that ends in a short list of decisions.</span></li>
+  <li><b>Build a dashboard your team will use</b><span>Power BI, Tableau or a web page, around your weekly questions.</span></li>
+  <li><b>Put your data in order</b><span>Automatic collection, clean tables, and tests that warn you.</span></li></ul>
+</section>
+<section class="step" id="contact" data-chapter="Contact">
+  <h2>What is your question?</h2>
+  <p>Send me the question your data should answer. I work in English and Portuguese.</p>
+  <div class="links"><a class="btn" href="https://www.linkedin.com/in/rui-caleiras/">Message me on LinkedIn</a><a href="https://github.com/RCaleiras">GitHub</a></div>
+</section>
+</main>
+</body>
+</html>
