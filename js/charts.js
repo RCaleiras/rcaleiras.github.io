@@ -178,17 +178,17 @@ const careerText = focus => a => {
   [2008, 2012, 2016, 2020, 2024].forEach(y => label(String(y), yearX(y), R.y + R.h, mobile ? 13 : 15, '#aeb6c2', a));
 };
 const job = f => [career(f), careerText(f), careerLines(f)];
-/* Skills: a matrix of tools and the places where they were used. Five marks share each dot. */
+/* Skills: a matrix of tools and the places where they were used. Four marks share each dot, so up to 25 dots fit. */
 const PLACES = [['PHIVE', C.gym], ['Cross Tejo', C.fuel], ['Payments', C.orange], ['Projects', C.shop]];
 const TOOLS = [['SQL', [0, 1, 2, 3]], ['Python', [0, 1, 3]], ['Data models', [2, 3]], ['dbt', [0, 3]], ['BigQuery', [0, 3]],
-  ['Databricks', [2]], ['Looker', [0]], ['Power BI', [0, 3]], ['Tableau', [0, 3]]];
+  ['Databricks', [2]], ['Power BI', [0, 1, 2, 3]], ['Tableau', [0, 3]], ['Looker', [0]], ['Looker Studio', [1]], ['MicroStrategy', [2]]];
 const USED = TOOLS.flatMap(([, places], row) => places.map(col => [col, row]));
 const cellAt = (col, row) => {
-  const first = mobile ? 84 : 150, cw = (R.w - first) / PLACES.length, ch = R.h / (TOOLS.length + 1);
+  const first = mobile ? 92 : 150, cw = (R.w - first) / PLACES.length, ch = R.h / (TOOLS.length + 1);
   return [R.x + first + cw * (col + .5), R.y + ch * (row + 1.5)];
 };
 function skills(i) {
-  const cell = USED[Math.floor(i / 5)], [col, row] = cell || USED[0], [x, y] = cellAt(col, row);
+  const cell = USED[Math.floor(i / 4)], [col, row] = cell || USED[0], [x, y] = cellAt(col, row);
   return dot(x, y, mobile ? 14 : 26, PLACES[col][1], cell ? 1 : 0);
 }
 function skillsLines(a) {
@@ -199,7 +199,7 @@ function skillsLines(a) {
 }
 function skillsText(a) {
   const size = mobile ? 13 : 17;
-  PLACES.forEach(([name], col) => label(name, cellAt(col, 0)[0], cellAt(0, -1)[1] + size * .35, size, '#aeb6c2', a, 'center'));
+  PLACES.forEach(([name], col) => label(name, cellAt(col, 0)[0], cellAt(0, -1)[1] + size * .35, mobile ? 12 : size, '#aeb6c2', a, 'center'));
   TOOLS.forEach(([name], row) => label(name, R.x, cellAt(0, row)[1] + size * .35, size, '#f1f3f6', a));
 }
 /* Services: an anomaly, a heatmap, a pipeline. */
