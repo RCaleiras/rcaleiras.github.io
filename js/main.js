@@ -37,6 +37,40 @@ function target() {
   if (i < 0) return centres.length - 1;
   return i - 1 + (y - centres[i - 1]) / (centres[i] - centres[i - 1]);
 }
+/* A video starts when its section arrives and stops when it leaves. The reader can still use its controls. */
+function playShot(video, shown) {
+  if (!shown) { video.pause(); return; }
+  if (paused) return;
+  if (video.ended) video.currentTime = 0;
+  video.play().catch(() => { /* The browser blocked autoplay: the play button is there. */ });
+}
+/* Full screen, from the start and with sound. Where the browser does not allow it, the link opens the video file instead. */
+const FULLSCREEN_WAIT = 2500;
+function openFullscreen(link) {
+  const video = document.querySelector(`.shot[data-for="${link.dataset.fullscreen}"] video`);
+  const openFile = () => { video.pause(); location.href = link.href; };
+  video.muted = false; video.currentTime = 0;
+  video.play().catch(() => { /* The player shows its own play button. */ });
+  if (!video.requestFullscreen) {
+    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); else openFile();
+    return;
+  }
+  const wait = setTimeout(openFile, FULLSCREEN_WAIT);
+  video.requestFullscreen().then(() => clearTimeout(wait), () => { clearTimeout(wait); openFile(); });
+}
+document.querySelectorAll('a[data-fullscreen]').forEach(link => link.addEventListener('click', e => { e.preventDefault(); openFullscreen(link); }));
+/* Full screen changes the window size: the page stands still meanwhile, and returns to the same section after. */
+const RESIZE_SETTLE = 400;
+let heldSection = null;
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) { heldSection = document.fullscreenElement.closest('.shot')?.dataset.for; return; }
+  setTimeout(() => {
+    if (document.fullscreenElement) return;
+    measure();
+    if (heldSection) { go(heldSection, false); pos = target(); }
+    heldSection = null;
+  }, RESIZE_SETTLE);
+});
 function draw() {
   ctx.clearRect(0, 0, W, H);
   const from = Math.min(Math.floor(pos), scenes.length - 1), to = Math.min(from + 1, scenes.length - 1);
@@ -57,11 +91,15 @@ function draw() {
   showChapter();
   shots.forEach(s => {
     const a = near(steps.findIndex(x => x.id === s.dataset.for), .5, .22);
+    const shown = a > .5, video = s.querySelector('video');
+    if (video && shown !== s.classList.contains('live')) playShot(video, shown);
+    s.classList.toggle('live', shown); s.style.visibility = a > 0 ? 'visible' : 'hidden';
     s.style.opacity = a; s.style.transform = `translateY(${(1 - a) * 40}px)`;
   });
 }
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
+  if (document.fullscreenElement || heldSection) { requestAnimationFrame(frame); return; }
   const goal = reduced ? Math.round(target()) : target(), before = pos;
   pos = reduced || Math.abs(goal - pos) < .0005 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt * 9));
   const alive = !paused && scenes.some((s, i) => s[3] && Math.abs(pos - i) < 1);
@@ -81,7 +119,7 @@ document.addEventListener('click', e => {
 });
 const pause = document.getElementById('pause');
 const showPause = () => { pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', paused); };
-pause.addEventListener('click', () => { paused = !paused; showPause(); });
+pause.addEventListener('click', () => { paused = !paused; showPause(); document.querySelectorAll('.shot.live video').forEach(v => playShot(v, !paused)); });
 showPause();
 addEventListener('pointermove', e => { pointer = e.clientX; }, {passive: true});
 addEventListener('resize', measure);
