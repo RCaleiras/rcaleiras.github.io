@@ -18,5 +18,5 @@ Single page, plain HTML, CSS and JavaScript. No build step: open `index.html`.
 3. **Diagram:** add the key to `PIPES` in `js/charts.js`, with five steps. This creates the "How it was built" chart.
 4. **Finding:** add a chart for `new` to `SCENES`, or leave that section out.
 5. **Image:** save the dashboard in `images/` and copy one `<figure class="shot">`, with `data-for="new-proof"`. Change the `<noscript>` image too.
-6. **Video (optional):** copy the `gym-video` section and its `<figure class="shot">`, and add its id to `SCENES`. It plays without sound while its section is on screen.
+6. **Video (optional):** copy the `gym-video` section and its `<figure class="shot">`, and change the ids to `new-video`. It plays without sound while its section is on screen.
 7. **Index:** add a line to the list in `#questions`, and change "Three" in the text above it and in the two descriptions in `<head>`.

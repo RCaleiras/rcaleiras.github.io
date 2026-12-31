@@ -30,6 +30,8 @@
 <figure class="shot" data-for="fuel-proof"><img src="images/fuel-dashboard.webp" width="1600" height="1193" decoding="async" alt="Fuel Monitor dashboard with prices per fuel and a fleet savings calculator showing 3,700 euros a year"></figure>
 <figure class="shot" data-for="shop-proof"><img src="images/shop-dashboard.webp" width="1316" height="740" decoding="async" alt="Power BI page showing visits falling from 14,576 with a cart to 3,625 that buy"></figure>
 <figure class="shot" data-for="gym-proof"><img src="images/gym-dashboard.webp" width="1199" height="899" decoding="async" alt="Tableau churn page with churn by club, reason, plan and months of membership"></figure>
+<figure class="shot" data-for="fuel-video"><video src="images/fuel-video.mp4" poster="images/fuel-video.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Projected light on white models: three stacks of coins, 2 cents for the day, 4 for the district and 12 for the station, beside a piggy bank"></video></figure>
+<figure class="shot" data-for="shop-video"><video src="images/shop-video.mp4" poster="images/shop-video.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Projected light on a white model of a shop: 100 trolleys move down a funnel and 25 reach the end, while the ones that stop turn orange"></video></figure>
 <figure class="shot" data-for="gym-video"><video src="images/gym-video.mp4" poster="images/gym-video.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Projected light on a white model of a gym chain marks four decisions: keep members first, onboard in month one, keep the retries, fill the quiet hours"></video></figure>
 <main>
 <section class="step" id="top"><h1>Your data has an answer in it.</h1>
@@ -45,7 +47,7 @@
   <p class="kicker">Project 1 of 3</p>
   <h2>Fuel Price Monitor</h2>
   <p class="ask">Where and when should a delivery fleet refuel?</p>
-  <dl><div><dt>Data</dt><dd>Real prices, about 3,000 stations, collected daily</dd></div><div><dt>Delivered</dt><dd>A live dashboard with a savings calculator</dd></div><div><dt>Tools</dt><dd>Python, SQL, BigQuery, GitHub Actions</dd></div></dl>
+  <dl><div><dt>Data</dt><dd>Real prices, about 3,000 stations, collected daily</dd></div><div><dt>Delivered</dt><dd>A live dashboard with a savings calculator, and a video</dd></div><div><dt>Tools</dt><dd>Python, SQL, BigQuery, GitHub Actions</dd></div></dl>
 </section>
 <section class="step" id="fuel-days">
   <h2>The price of diesel, every day</h2>
@@ -73,12 +75,19 @@
   <div class="links"><a class="btn" href="https://rcaleiras.github.io/fuel-price-monitor-pt/">Open the live dashboard</a><a href="https://github.com/RCaleiras/fuel-price-monitor-pt">Code and method</a></div>
   <noscript><img src="images/fuel-dashboard.webp" width="1600" height="1193" alt="Fuel Monitor dashboard with prices per fuel and a fleet savings calculator showing 3,700 euros a year"></noscript>
 </section>
+<section class="step" id="fuel-video" style="--c:var(--fuel)">
+  <h2>The whole story in 83 seconds</h2>
+  <p>A model of Portugal with every station in its place: a fleet of 20 vans, three ways to save and the days when the data went missing.</p>
+  <p class="note">It starts without sound. Full screen turns the music on.</p>
+  <div class="links"><a class="btn" href="images/fuel-video.mp4" data-fullscreen="fuel-video">Watch it full screen</a></div>
+  <noscript><video src="images/fuel-video.mp4" poster="images/fuel-video.webp" width="1280" height="720" controls playsinline preload="none"></video></noscript>
+</section>
 
 <section class="step panel" id="p-shop" data-project style="--c:var(--shop)">
   <p class="kicker">Project 2 of 3</p>
   <h2>Online Shop Funnel</h2>
   <p class="ask">Where does an online shop lose sales, and what is each fix worth?</p>
-  <dl><div><dt>Data</dt><dd>Public Google Merchandise Store sample, obfuscated by Google</dd></div><div><dt>Delivered</dt><dd>A Power BI dashboard and a ranked list of fixes</dd></div><div><dt>Tools</dt><dd>SQL, BigQuery, dbt, Power BI</dd></div></dl>
+  <dl><div><dt>Data</dt><dd>Public Google Merchandise Store sample, obfuscated by Google</dd></div><div><dt>Delivered</dt><dd>A Power BI dashboard, a ranked list of fixes and a video</dd></div><div><dt>Tools</dt><dd>SQL, BigQuery, dbt, Power BI</dd></div></dl>
 </section>
 <section class="step" id="shop">
   <h2>Of 100 visits with a cart, 61 drop out here</h2>
@@ -99,6 +108,13 @@
   <p>It is the first fix to test under every cost assumption. First visits have a second problem, at the checkout: 48% stop there, against 18% of returning visits.</p>
   <div class="links"><a class="btn" href="https://github.com/RCaleiras/ecommerce-funnel">See the dashboard and code</a></div>
   <noscript><img src="images/shop-dashboard.webp" width="1316" height="740" alt="Power BI page showing visits falling from 14,576 with a cart to 3,625 that buy"></noscript>
+</section>
+<section class="step" id="shop-video" style="--c:var(--shop)">
+  <h2>The whole story in 84 seconds</h2>
+  <p>A model shop where 100 trolleys go down the funnel: where they stop, who comes back, a hat that stopped selling and which fix to test first.</p>
+  <p class="note">It starts without sound. Full screen turns the music on.</p>
+  <div class="links"><a class="btn" href="images/shop-video.mp4" data-fullscreen="shop-video">Watch it full screen</a></div>
+  <noscript><video src="images/shop-video.mp4" poster="images/shop-video.webp" width="1280" height="720" controls playsinline preload="none"></video></noscript>
 </section>
 
 <section class="step panel" id="p-gym" data-project style="--c:var(--gym)">
@@ -128,7 +144,7 @@
   <noscript><img src="images/gym-dashboard.webp" width="1199" height="899" alt="Tableau churn page with churn by club, reason, plan and months of membership"></noscript>
 </section>
 <section class="step" id="gym-video" style="--c:var(--gym)">
-  <h2>The whole story in 70 seconds</h2>
+  <h2>The whole story in 78 seconds</h2>
   <p>A model of the gym chain, with the data projected on it: who leaves, when they ask to cancel, which payments come back and when the rooms are empty.</p>
   <p class="note">It starts without sound. Full screen turns the music on.</p>
   <div class="links"><a class="btn" href="images/gym-video.mp4" data-fullscreen="gym-video">Watch it full screen</a></div>

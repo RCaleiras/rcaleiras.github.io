@@ -267,5 +267,4 @@ const SCENES = {
   'fuel-days': [price, priceText, priceLines], fuel: [stations, stationText, stationDots], 
   shop: [flow, flowText, flowBands, true], gym: [ring, ringText],
   job1: job(1), job2: job(2), job3: job(3), job4: job(4), skills: [skills, skillsText, skillsLines], offer: [services, null, servicesLines], contact: [question],
-  'gym-video': [trend(C.gym)],
-  ...Object.fromEntries(Object.entries(PIPES).flatMap(([key, [colour]]) => [[`${key}-build`, built(key)], [`${key}-proof`, [trend(colour)]]]))};
+  ...Object.fromEntries(Object.entries(PIPES).flatMap(([key, [colour]]) => [[`${key}-build`, built(key)], [`${key}-proof`, [trend(colour)]], [`${key}-video`, [trend(colour)]]]))};
